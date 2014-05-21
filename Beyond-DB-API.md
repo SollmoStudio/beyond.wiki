@@ -8,6 +8,9 @@ var userSchema = {
         username: "string",
         password: "string"
     },
+    defaults: {
+        password: "mypass"
+    },
     keys: [ "username" ]
 };
 ```
