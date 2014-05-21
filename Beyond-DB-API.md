@@ -11,7 +11,7 @@ var userSchema = {
     defaults: {
         password: "mypass"
     },
-    keys: [ "username" ]
+    index: [ "username" ]
 };
 ```
 
@@ -68,7 +68,7 @@ var userSchema = {
         chips: "int", // added in schemaVersion 2
         gold: "int", // added in schemaVersion 3
     },
-    keys: [ "username" ],
+    index: [ "username" ],
     migrate: function (schemaVersion, user) {
         switch (schemaVersion) {
         case 1:
