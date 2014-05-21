@@ -23,8 +23,9 @@ collection.insert({ username: "kseo", password : "mypass" });
 ```javascript
 var db = require('db');
 var collection = db.collection(userSchema);
-collection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... })
+collection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
+
 ## Update
 ```javascript
 var db = require('db');
@@ -32,13 +33,14 @@ var collection = db.collection(userSchema);
 collection.findOne({ username: "kseo" }).onSuccess(function (user) { 
     user.password = "yourpass";
     collection.save(user);
-})
+});
 ```
+
 ## Delete
 ```javascript
 var db = require('db');
 var collection = db.collection(userSchema);
-collection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... })
+collection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 # Migration
