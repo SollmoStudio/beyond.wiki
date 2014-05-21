@@ -120,3 +120,6 @@ var userSchema = {
 * Automatic Validation
 * Complex data types (embedded documents)
 
+# References
+* [Node.JS MongoDB Driver](http://mongodb.github.io/node-mongodb-native/)
+* [Mongoose ODM](http://mongoosejs.com/docs/guide.html)
