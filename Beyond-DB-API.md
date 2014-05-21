@@ -48,6 +48,9 @@ collection.findOne({ username: "kseo" }).onSuccess(function (user) {
 });
 ```
 
+Updating a document is atomic: if two updates happen at the same time, whichever one reaches the server first will be applied, and then the next one will be applied.
+
+
 ## Delete
 ```javascript
 var db = require('db');
