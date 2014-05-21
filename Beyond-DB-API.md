@@ -52,7 +52,7 @@ You can query ranges with where, gt and lt:
 ```javascript
 var db = require('db');
 var collection = db.collection(userSchema);
-collection.find()..where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
+collection.find().where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
 ```
 
 ## Update
