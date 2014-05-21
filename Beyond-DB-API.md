@@ -3,10 +3,11 @@
 ## Schema
 ```javascript
 var userSchema = { 
-    schemaVersion: 1,
+    schemaVersion: 2,
     records: {
         username: "string",
-        password: "string"
+        password: "string",
+        chips: "int"
     },
     defaults: {
         password: "mypass"
