@@ -118,5 +118,5 @@ var userSchema = {
 
 # Optional Requirements
 * Automatic Validation
-
+* Complex data types (embedded documents)
 
