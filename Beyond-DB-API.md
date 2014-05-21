@@ -10,7 +10,7 @@ var userSchema = {
         chips: "int"
     },
     defaults: {
-        password: "mypass"
+        chips: 0
     },
     index: [ "username" ]
 };
