@@ -38,12 +38,13 @@ var collection = db.collection(userSchema);
 collection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
+An empty query document (i.e., {}) matches everything in the collection. If find isn't given a query document, it defaults to {}.
+
 ```javascript
 var db = require('db');
 var collection = db.collection(userSchema);
-collection.find({ username: "kseo" }).foreach(function (user) { ... })
+collection.find().foreach(function (user) { ... })
 ```
-
 
 ## Update
 ```javascript
