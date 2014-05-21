@@ -116,3 +116,7 @@ var userSchema = {
 * date: Milliseconds since the epoch. The time zone is not stored: `{ "x" : new Date() }`
 * array: Sets of lists of values: `{ "x": ["a", "b", "c"] }`
 
+# Optional Requirements
+* Automatic Validation
+
+
