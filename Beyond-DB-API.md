@@ -65,8 +65,13 @@ collection.findOne({ username: "kseo" }).onSuccess(function (user) {
 });
 ```
 
-Updating a document is atomic: if two updates happen at the same time, whichever one reaches the server first will be applied, and then the next one will be applied.
+You don't need to retrieve the document first if you want to update a property in the database directly:
 
+```javascript
+var db = require('db');
+var collection = db.collection(userSchema);
+collection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
+```
 
 ## Delete
 ```javascript
