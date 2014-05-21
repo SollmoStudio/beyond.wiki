@@ -19,6 +19,15 @@ var collection = db.collection(userSchema);
 collection.insert({ username: "kseo", password : "mypass" });
 ```
 
+Or you can add multiple users at once:
+```javascript
+val db = require('db');
+var collection = db.collection(userSchema);
+var user1 = { username: "kseo", password : "mypass1" };
+var user2 = { username: "sgkim126", password : "mypass2" };
+collection.insert([user1, user2]);
+```
+
 ## Read
 ```javascript
 var db = require('db');
