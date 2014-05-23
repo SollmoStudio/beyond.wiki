@@ -95,7 +95,7 @@ var User = new Schema({
         chips: "int", // added in schemaVersion 2
         gold: "int", // added in schemaVersion 3
     },
-    index: [ "username" ],
+    indices: [ "username" ],
     migrate: function (schemaVersion, user) {
         switch (schemaVersion) {
         case 1:
