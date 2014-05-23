@@ -31,7 +31,7 @@ val db = require('db');
 var collection = db.collection(User);
 var user1 = new User({ username: "kseo", password : "mypass1" });
 var user2 = new User({ username: "sgkim126", password : "mypass2" });
-collection.save([user1, user2]);
+collection.insert([user1, user2]);
 ```
 
 ## Read
