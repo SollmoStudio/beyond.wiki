@@ -14,7 +14,7 @@ var User = new Schema({
     defaults: {
         chips: 0
     },
-    index: [ "username" ]
+    indices: [ "username" ]
 });
 ```
 
