@@ -2,7 +2,9 @@
 
 ## Schema
 ```javascript
-var userSchema = { 
+val db = require('db');
+var Schema = db.Schema;
+var User = new Schema({ 
     schemaVersion: 2,
     records: {
         username: "string",
@@ -13,29 +15,29 @@ var userSchema = {
         chips: 0
     },
     index: [ "username" ]
-};
+});
 ```
 
 ## Create
 ```javascript
 val db = require('db');
-var collection = db.collection(userSchema);
-collection.save({ username: "kseo", password : "mypass" });
+var collection = db.collection(User);
+collection.save(new User({ username: "kseo", password : "mypass" }));
 ```
 
 Or you can add multiple users at once:
 ```javascript
 val db = require('db');
-var collection = db.collection(userSchema);
-var user1 = { username: "kseo", password : "mypass1" };
-var user2 = { username: "sgkim126", password : "mypass2" };
+var collection = db.collection(User);
+var user1 = new User({ username: "kseo", password : "mypass1" });
+var user2 = new User({ username: "sgkim126", password : "mypass2" });
 collection.save([user1, user2]);
 ```
 
 ## Read
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
@@ -43,7 +45,7 @@ An empty query document (i.e., {}) matches everything in the collection. If find
 
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.find().foreach(function (user) { ... })
 ```
 
@@ -51,14 +53,14 @@ You can query ranges with where, gt and lt:
 
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.find().where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
 ```
 
 ## Update
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.findOne({ username: "kseo" }).onSuccess(function (user) { 
     user.password = "yourpass";
     collection.save(user);
@@ -69,14 +71,14 @@ You don't need to retrieve the document first if you want to update a property i
 
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
 ```
 
 ## Delete
 ```javascript
 var db = require('db');
-var collection = db.collection(userSchema);
+var collection = db.collection(User);
 collection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
@@ -85,7 +87,7 @@ collection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFai
 
 # Migration
 ```javascript
-var userSchema = { 
+var User = new Schema({ 
     schemaVersion: 3,
     records: {
         username: "string",
@@ -104,7 +106,7 @@ var userSchema = {
             break;
         }
     }
-};
+});
 ```
 
 # Specification
