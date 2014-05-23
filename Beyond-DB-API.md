@@ -22,7 +22,7 @@ var User = new Schema({
 ```javascript
 val db = require('db');
 var collection = db.collection(User);
-collection.save(new User({ username: "kseo", password : "mypass" }));
+collection.insert(new User({ username: "kseo", password : "mypass" }));
 ```
 
 Or you can add multiple users at once:
