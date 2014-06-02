@@ -14,3 +14,4 @@ Welcome to the Beyond Wiki! Beyond is The Scalable Game Server Framework.
 * [[Contributing Code]]
 * [File an issue on GitHub](https://github.com/SollmoStudio/beyond/issues/new)
 * IRC: #beyondframework @ irc.freenode.net
+* [Google Groups](https://groups.google.com/forum/#!forum/beyond-framework)
