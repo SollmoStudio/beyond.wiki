@@ -7,6 +7,7 @@ Welcome to the Beyond Wiki! Beyond is The Scalable Game Server Framework.
 * [[Beyond Design Principles]]
 * [[Routing]]
 * [[Beyond DB API]]
+* [[Beyond Future API]]
 
 
 ## Contact and contributions
