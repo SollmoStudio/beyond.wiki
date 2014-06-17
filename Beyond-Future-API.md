@@ -1,3 +1,10 @@
+* isSuccess
+ * Boolean
+* isCompleted
+ * Boolean
+* result
+ * Object
+
 ## Create
 * take nullary function returns Object
 
