@@ -1,4 +1,6 @@
 ## Create
+* take nullary function returns Object
+
 ### Example
 ```javascript
 val future = new Future(function() {
@@ -6,7 +8,10 @@ val future = new Future(function() {
 return something
 });
 ```
+
 ## onComplete
+* take unary function without returns
+
 ### Example
 ```javascript
 future.onComplete(function(result) {
@@ -17,14 +22,20 @@ future.onComplete(function(result) {
     }
 });
 ```
+
 ## onSuccess
+* take unary function without returns
+
 ### Example
 ```javascript
 future.onSuccess(function(result) {
     /* ... */
 });
 ```
+
 ## onFailure
+* take unary function without returns
+
 ### Example
 ```javascript
 future.onFailure(function(result) {
