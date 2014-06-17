@@ -42,3 +42,25 @@ future.onFailure(function(result) {
     /* ... */
 });
 ```
+
+## map
+* take function (T -> U)
+* return a future of U.
+
+### Example
+```javascript
+future.map(function(result) {
+    return doSometingWith(result)
+});
+```
+
+## flatMap
+* take function (T -> Future(U))
+* return a future of U.
+
+### Example
+```javascript
+future.flatMap(function(result) {
+    return doSometingWith(result)
+});
+```
