@@ -125,6 +125,9 @@ var User = new Schema({
 * Automatic Validation
 * Complex data types (embedded documents)
 
+# Further Work
+* Binary data type
+
 # References
 * [Node.JS MongoDB Driver](http://mongodb.github.io/node-mongodb-native/)
 * [Mongoose ODM](http://mongoosejs.com/docs/guide.html)
