@@ -9,7 +9,8 @@ var User = new Schema({
     fields: {
         username: { type: "string", index: true },
         password: "string",
-        chips: { type: "int", defaults: 0 }
+        chips: { type: "int", defaults: 0 },
+        characters: "array[objectid]"
     },
     indexes: [ {username: 1, password: -1} ]
 });
