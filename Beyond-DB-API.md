@@ -5,7 +5,7 @@
 val db = require('db');
 var Schema = db.Schema;
 var User = new Schema({ 
-    schemaVersion: 2,
+    version: 2,
     fields: {
         username: { type: "string", index: true },
         password: "string",
