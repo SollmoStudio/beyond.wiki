@@ -6,15 +6,12 @@ val db = require('db');
 var Schema = db.Schema;
 var User = new Schema({ 
     schemaVersion: 2,
-    records: {
-        username: "string",
+    fields: {
+        username: { type: "string", index: true },
         password: "string",
-        chips: "int"
+        chips: { type: "int", defaults: 0 }
     },
-    defaults: {
-        chips: 0
-    },
-    indices: [ "username" ]
+    indexes: [ {username: 1, password: -1} ]
 });
 ```
 
