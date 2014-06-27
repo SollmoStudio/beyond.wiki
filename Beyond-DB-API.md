@@ -16,6 +16,8 @@ var User = new Schema({
     },
     indexes: [ {username: 1, password: -1} ]
 });
+User.addValidates(firstValidateFunction, secondValidateFunction)
+User.addValidates(lastValidateFunction)
 ```
 
 ## Create
