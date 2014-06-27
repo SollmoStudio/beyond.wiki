@@ -10,6 +10,7 @@ var User = new Schema({
     fields: {
         username: { type: "string", index: true },
         password: "string",
+        email: { type: "string", format: "email" }
         chips: { type: "int", min: 0, max: 999999 },
         characters: "array[objectid]"
     },
