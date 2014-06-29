@@ -17,12 +17,12 @@ return something
 ```
 
 ## onComplete
-* take unary function without returns
+* take binary function without returns
 
 ### Example
 ```javascript
-future.onComplete(function(result) {
-    if (result.isSuccess) {
+future.onComplete(function(result, isSuccess) {
+    if (isSuccess) {
         /* ... */
     } else {
         /* ... */
