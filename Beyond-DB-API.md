@@ -39,7 +39,7 @@ var userCollection = db.collection("db.user" /* collection name */,
     { indexes: [ {username: 1, password: -1 } ], validations: [ firstValidateFunction. secondValidateFunction, lastValidateFunction ] } /* options */);
 ```
 
-## Create
+### Create
 ```javascript
 userCollection.insert(userCollection.new({ username: "kseo", password : "mypass" }));
 ```
@@ -51,26 +51,32 @@ var user2 = userCollection.new({ username: "sgkim126", password : "mypass2" });
 userCollection.insert(user1, user2);
 ```
 
-## Read
+## Query
 ```javascript
-userCollection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+var getOneQuery = userCollection.findOne();
+var getManyQuery = userCollection.find();
+```
+
+### Read
+```javascript
+userCollection.findOne({ username: "kseo" }).read().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 An empty query document (i.e., {}) matches everything in the collection. If find isn't given a query document, it defaults to {}.
 
 ```javascript
-userCollection.find().foreach(function (user) { ... })
+userCollection.find().read().onSuccess(function (users) { ... })
 ```
 
 You can query ranges with where, gt and lt:
 
 ```javascript
-userCollection.find().where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
+userCollection.find().where('chips').gt(1000).lt(2000).read().onSuccess(function (users) { ... })
 ```
 
-## Update
+### Update
 ```javascript
-userCollection.findOne({ username: "kseo" }).onSuccess(function (user) { 
+userCollection.findOne({ username: "kseo" }).read().onSuccess(function (user) { 
     user.password = "yourpass";
     userCollection.save(user);
 });
@@ -82,12 +88,12 @@ You don't need to retrieve the document first if you want to update a property i
 userCollection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
 ```
 
-## Delete
+### Delete
 ```javascript
-userCollection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.find().where({ username: "kseo" }).remove().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
-`collection.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query document as a parameter.
+`query.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query document as a parameter.
 
 
 # Migration
