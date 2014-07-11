@@ -59,7 +59,7 @@ var getManyQuery = userCollection.find();
 
 ### Read
 ```javascript
-userCollection.findOne({ username: "kseo" }).read().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.findOne().where({ username: "kseo" }).read().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 An empty query document (i.e., {}) matches everything in the collection. If find isn't given a query document, it defaults to {}.
