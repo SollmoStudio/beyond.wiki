@@ -4,20 +4,13 @@
 ```javascript
 val db = require('db');
 var Schema = db.Schema;
-var User = new Schema({ 
-    version: 2,
-    collection: "db.user",
-    fields: {
-        username: { type: "string", index: true },
-        password: "string",
-        email: { type: "string", format: "email", optional: true }
-        chips: { type: "int", min: 0, max: 999999 },
-        characters: "array[objectid]"
-    },
-    indexes: [ {username: 1, password: -1} ]
+var UserSchema = new Schema(1 /* version */, {
+    username: { type: "string" },
+    password: "string",
+    email: { type: "string", format: "email", optional: true }
+    chips: { type: "int", min: 0, max: 999999 },
+    characters: "array[objectid]"
 });
-User.addValidates(firstValidateFunction, secondValidateFunction)
-User.addValidates(lastValidateFunction)
 ```
 
 ## Create
