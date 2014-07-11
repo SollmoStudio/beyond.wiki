@@ -2,7 +2,7 @@
 
 ## Schema
 ```javascript
-val db = require('db');
+var db = require('db');
 var Schema = db.Schema;
 
 var ItemSchema = new Schema(1 /* version */, {
