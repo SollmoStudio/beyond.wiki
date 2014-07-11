@@ -82,7 +82,8 @@ userCollection.findOne({ username: "kseo" }).read().onSuccess(function (user) {
 });
 ```
 
-You don't need to retrieve the document first if you want to update a property in the database directly:
+Below feature is on discussion.
+~~You don't need to retrieve the document first if you want to update a property in the database directly:~~
 
 ```javascript
 userCollection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
