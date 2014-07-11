@@ -31,6 +31,14 @@ var UserSchema = new Schema(1 /* version */, {
 });
 ```
 
+## Collection
+```javascript
+var db = require('db');
+var userCollection = db.collection("db.user" /* collection name */,
+    UserSchema /* schema */,
+    { indexes: [ {username: 1, password: -1 } ], validations: [ firstValidateFunction. secondValidateFunction, lastValidateFunction ] } /* options */);
+```
+
 ## Create
 ```javascript
 val db = require('db');
