@@ -41,66 +41,50 @@ var userCollection = db.collection("db.user" /* collection name */,
 
 ## Create
 ```javascript
-val db = require('db');
-var collection = db.collection(User);
-collection.insert(new User({ username: "kseo", password : "mypass" }));
+userCollection.insert(userCollection.new({ username: "kseo", password : "mypass" }));
 ```
 
 Or you can add multiple users at once:
 ```javascript
-val db = require('db');
-var collection = db.collection(User);
-var user1 = new User({ username: "kseo", password : "mypass1" });
-var user2 = new User({ username: "sgkim126", password : "mypass2" });
-collection.insert([user1, user2]);
+var user1 = userCollection.new({ username: "kseo", password : "mypass1" });
+var user2 = userCollection.new({ username: "sgkim126", password : "mypass2" });
+userCollection.insert(user1, user2);
 ```
 
 ## Read
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.findOne({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 An empty query document (i.e., {}) matches everything in the collection. If find isn't given a query document, it defaults to {}.
 
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.find().foreach(function (user) { ... })
+userCollection.find().foreach(function (user) { ... })
 ```
 
 You can query ranges with where, gt and lt:
 
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.find().where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
+userCollection.find().where('chips').gt(1000).lt(2000).foreach(function (user) { ... })
 ```
 
 ## Update
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.findOne({ username: "kseo" }).onSuccess(function (user) { 
+userCollection.findOne({ username: "kseo" }).onSuccess(function (user) { 
     user.password = "yourpass";
-    collection.save(user);
+    userCollection.save(user);
 });
 ```
 
 You don't need to retrieve the document first if you want to update a property in the database directly:
 
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
+userCollection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
 ```
 
 ## Delete
 ```javascript
-var db = require('db');
-var collection = db.collection(User);
-collection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.remove({ username: "kseo" }).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 `collection.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query document as a parameter.
