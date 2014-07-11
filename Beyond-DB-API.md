@@ -141,6 +141,7 @@ var User = new Schema({
 
 # Further Work
 * Binary data type
+* Update with query
 
 # References
 * [Node.JS MongoDB Driver](http://mongodb.github.io/node-mongodb-native/)
