@@ -52,6 +52,14 @@ var UserSchema = new schema(1 /* version */, {
 ### result
 * Collection object
 
+#### example
+```javascript
+var db = require('db');
+var userCollection = db.collection("db.user" /* collection name */,
+    UserSchema /* schema */,
+    { indexes: [ {username: 1, password: -1 } ], validations: [ firstValidateFunction. secondValidateFunction, lastValidateFunction ] } /* options */);
+```
+
 ### methods
 #### new
 ##### arguments
@@ -103,13 +111,6 @@ var UserSchema = new schema(1 /* version */, {
 * Future object
 
 ### example
-```javascript
-var db = require('db');
-var userCollection = db.collection("db.user" /* collection name */,
-    UserSchema /* schema */,
-    { indexes: [ {username: 1, password: -1 } ], validations: [ firstValidateFunction. secondValidateFunction, lastValidateFunction ] } /* options */);
-```
-
 ### Create
 ```javascript
 userCollection.insert(userCollection.new({ username: "kseo", password : "mypass" }));
@@ -136,21 +137,25 @@ userCollection.insert(user1, user2);
 |----------|:----:|:------------|:--------:|
 | field | string | field name | required |
 | value | * | value | required |
+
 #### neq
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
 | field | string | field name | required |
 | value | * | value | required |
+
 #### lt
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
 | field | string | field name | required |
 | value | * | value | required |
+
 #### gt
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
 | field | string | field name | required |
 | value | * | value | required |
+
 #### lte
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
@@ -161,16 +166,19 @@ userCollection.insert(user1, user2);
 |----------|:----:|:------------|:--------:|
 | field | string | field name | required |
 | value | * | value | required |
+
 #### where
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
 | callback | function | [callback function for where clause](http://docs.mongodb.org/manual/reference/operator/query/where/) | required |
 | value | * | value | required |
+
 #### or
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
 | query1 | Query |  | required |
 | queryN | Query |  | variable arguments |
+
 #### and
 | argument | type | description | optional |
 |----------|:----:|:------------|:--------:|
