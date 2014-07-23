@@ -1,5 +1,6 @@
 # Usage
 * [Schema](https://github.com/SollmoStudio/beyond/wiki/Beyond-DB-API-Schema)
+* [Query](https://github.com/SollmoStudio/beyond/wiki/Beyond-DB-API-Query)
 
 ## Collection
 ### arguments
@@ -83,80 +84,7 @@ var user2 = userCollection.new({ username: "sgkim126", password : "mypass2" });
 userCollection.insert(user1, user2);
 ```
 
-## Query
-### arguments
-* None
 
-### result
-* Query object
-
-### methods
-#### eq
-##### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-
-#### neq
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-
-#### lt
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-
-#### gt
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-
-#### lte
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-#### gte
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-
-#### where
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| callback | function | [callback function for where clause](http://docs.mongodb.org/manual/reference/operator/query/where/) | required |
-| value | * | value | required |
-
-#### or
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query1 | Query |  | required |
-| queryN | Query |  | variable arguments |
-
-#### and
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query1 | Query |  | required |
-| queryN | Query |  | variable arguments |
-
-### example
-```javascript
-var query = require('db').query;
-var q1 = query().eq('name', 'kseo').eq('password', request.password).lt('created', yesterday);
-var q2 = query().eq('name', 'sgkim126').eq('password', request.password).lt('created', yesterday);
-var someQuery = q1.or(q2);
-
-var q3 = query().eq('name', 'kseo');
-var q4 = query().eq('name', 'sgkim126');
-var q5 = q3.or(q4);
-var equalToSomeQuery = q5.eq('password', request.password).lt('created', yesterday);
-```
 
 ### Read
 ```javascript
