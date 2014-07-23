@@ -2,11 +2,13 @@
 
 ## Schema
 ### arguments
-1. schema version
-1. fields information as object
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| version | int | version of schema | required |
+| fields | object | fields information | required |
 
 ### result
-1. Schema object
+* Schema object
 
 ### example
 ```javascript
@@ -41,48 +43,64 @@ var UserSchema = new schema(1 /* version */, {
 
 ## Collection
 ### arguments
-1. collection name
-1. Schema object
-1. options
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| collection | string | name for mongodb collection | required |
+| schema | Schema | Schema to use this collection | required |
+| option | object | indexes and validation functions | optional |
 
 ### result
-1. Collection object
+* Collection object
 
 ### methods
 #### new
+##### arguments
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| values | object | values for new document object | required |
+
+##### result
+* Document object
 
 #### find
 ##### arguments
-1. query
-1. options(sort and select) - optional
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query | Query| query | required |
+| option | object | sort and select option | optional |
 
 ##### result
-1. Future object
+* Future object
 
 #### findOne
 ##### arguments
-1. query
-1. options(sort and select) - optional
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query | Query| query | required |
+| option | object | sort and select option | optional |
 
 ##### result
 1. Future object
 
 #### remove
 ##### arguments
-1. query
-1. options(sort) - optional
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query | Query| query | required |
+| option | object | sort option | optional |
 
 ##### result
-1. Future object
+* Future object
 
 #### removeOne
 ##### arguments
-1. query
-1. options(sort) - optional
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query | Query| query | required |
+| option | object | sort option | optional |
 
 ##### result
-1. Future object
-
+* Future object
 
 ### example
 ```javascript
@@ -106,19 +124,58 @@ userCollection.insert(user1, user2);
 
 ## Query
 ### arguments
-None
+* None
 
 ### result
-1. Query object
+* Query object
 
 ### methods
 #### eq
+##### arguments
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
 #### neq
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
 #### lt
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
 #### gt
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
 #### lte
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
 #### gte
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| field | string | field name | required |
+| value | * | value | required |
+#### where
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| callback | function | [callback function for where clause](http://docs.mongodb.org/manual/reference/operator/query/where/) | required |
+| value | * | value | required |
 #### or
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query1 | Query |  | required |
+| queryN | Query |  | variable arguments |
+#### and
+| argument | type | description | optional |
+|----------|:----:|:------------|:--------:|
+| query1 | Query |  | required |
+| queryN | Query |  | variable arguments |
 
 ### example
 ```javascript
