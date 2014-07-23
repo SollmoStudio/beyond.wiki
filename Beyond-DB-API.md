@@ -69,32 +69,44 @@ userCollection.insert(user1, user2);
 ```
 
 ## Query
+### arguments
+None
+
+### result
+1. Query object
+
+### methods
+#### eq
+#### neq
+#### lt
+#### gt
+#### lte
+#### gte
+#### or
+
+### example
 ```javascript
-var getOneQuery = userCollection.findOne();
-var getManyQuery = userCollection.find();
+var query = require('db').query;
+var q1 = query().eq('name', 'kseo').eq('password', request.password).lt('created', yesterday);
+var q2 = query().eq('name', 'sgkim126').eq('password', request.password).lt('created', yesterday);
+var someQuery = q1.or(q2);
+
+var q3 = query().eq('name', 'kseo');
+var q4 = query().eq('name', 'sgkim126');
+var q5 = q3.or(q4);
+var equalToSomeQuery = q5.eq('password', request.password).lt('created', yesterday);
 ```
 
 ### Read
 ```javascript
-userCollection.findOne().where({ username: "kseo" }).read().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
-```
-
-An empty query document (i.e., {}) matches everything in the collection. If find isn't given a query document, it defaults to {}.
-
-```javascript
-userCollection.find().read().onSuccess(function (users) { ... })
-```
-
-You can query ranges with where, gt and lt:
-
-```javascript
-userCollection.find().where('chips').gt(1000).lt(2000).read().onSuccess(function (users) { ... })
+userCollection.findOne(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.find(someQuery).onSuccess(function (users) { ... })
 ```
 
 ### Update
 ```javascript
-userCollection.findOne({ username: "kseo" }).read().onSuccess(function (user) { 
-    user.password = "yourpass";
+userCollection.findOne(someQuery).onSuccess(function (user) { 
+    user.password("yourpass");
     userCollection.save(user);
 });
 ```
@@ -108,7 +120,8 @@ userCollection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).o
 
 ### Delete
 ```javascript
-userCollection.find().where({ username: "kseo" }).remove().onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.remove(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.removeOne(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
 
 `query.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query document as a parameter.
