@@ -4,9 +4,11 @@
 ### arguments
 1. schema version
 1. fields information as object
+
 ### result
 1. Schema object
 
+### example
 ```javascript
 var db = require('db');
 var Schema = db.Schema;
