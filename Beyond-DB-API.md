@@ -11,25 +11,25 @@
 ### example
 ```javascript
 var db = require('db');
-var Schema = db.Schema;
+var schema = db.schema;
 
-var ItemSchema = new Schema(1 /* version */, {
+var ItemSchema = new schema(1 /* version */, {
     itemname: { type: "string" },
     type: { type: "string" }
 })
 
-var CharacterSchema = new Schema(1 /* version */, {
+var CharacterSchema = new schema(1 /* version */, {
     name: { type: "string" },
     level: { type: "int" },
     type: { type: "string" }
 })
 
-var ProfileSchema = new Schema(1 /* version */, {
+var ProfileSchema = new schema(1 /* version */, {
     realname: { type: "string" },
     email: { type: "string", format: "email", optional: true }
 })
 
-var UserSchema = new Schema(1 /* version */, {
+var UserSchema = new schema(1 /* version */, {
     username: { type: "string" },
     password: "string",
     chips: { type: "int", min: 0, max: 999999 },
