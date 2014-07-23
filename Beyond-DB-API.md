@@ -40,6 +40,15 @@ var UserSchema = new Schema(1 /* version */, {
 ```
 
 ## Collection
+### arguments
+1. collection name
+1. Schema object
+1. options
+
+### result
+1. Collection object
+
+### example
 ```javascript
 var db = require('db');
 var userCollection = db.collection("db.user" /* collection name */,
