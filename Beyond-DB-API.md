@@ -48,6 +48,42 @@ var UserSchema = new schema(1 /* version */, {
 ### result
 1. Collection object
 
+### methods
+#### new
+
+#### find
+##### arguments
+1. query
+1. options(sort and select) - optional
+
+##### result
+1. Future object
+
+#### findOne
+##### arguments
+1. query
+1. options(sort and select) - optional
+
+##### result
+1. Future object
+
+#### remove
+##### arguments
+1. query
+1. options(sort) - optional
+
+##### result
+1. Future object
+
+#### removeOne
+##### arguments
+1. query
+1. options(sort) - optional
+
+##### result
+1. Future object
+
+
 ### example
 ```javascript
 var db = require('db');
@@ -99,8 +135,8 @@ var equalToSomeQuery = q5.eq('password', request.password).lt('created', yesterd
 
 ### Read
 ```javascript
-userCollection.findOne(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
-userCollection.find(someQuery).onSuccess(function (users) { ... })
+userCollection.findOne(someQuery, {sort: 'name'}).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.find(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... })
 ```
 
 ### Update
