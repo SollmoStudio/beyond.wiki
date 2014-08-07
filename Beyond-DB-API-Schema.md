@@ -1,17 +1,18 @@
-# description
-## arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| version | int | version of schema | required |
-| fields | object | fields information | required |
+# Using Schema
+* Use `require('db').schema` object
 
-## result
+# Constructor
+
+### Arguments
+| argument | type   | description        | optional |
+|----------|--------|--------------------|----------|
+| version  | Int    | version of schema  | required |
+| fields   | Object | fields information | required |
+
+### Result
 * Schema object
 
-## methods
-* None
-
-# example
+### Example
 ```javascript
 var db = require('db');
 var schema = db.schema;
@@ -42,14 +43,17 @@ var UserSchema = new schema(1 /* version */, {
 });
 ```
 
+# Methods
+* None
+
 # Data Types
-* null: can be used to represent both a null value and a nonexistent field: `{ "x" : null }`
-* boolean: a boolean type, which can be used for the values true and false: `{ "x": true }`
-* double: 64-bit floating point numbers: `{ "x": 3.14 }`
-* int: 4-byte signed integers: `{ "x" : 3 }`
-* long: 8-byte signed integers: `{ "x" : 3 }`
-* string: Any string of UTF-8 characters: `{ "x": "foobar" }`
-* date: Milliseconds since the epoch. The time zone is not stored: `{ "x" : new Date() }`
-* array: Sets of lists of values: `{ "x": ["a", "b", "c"] }`
-* embedding: embedding another schema.
-* reference: object ID of other collection.
+* `null`: Can be used to represent both a null value and a nonexistent field: `{ "x" : null }`
+* `boolean`: A boolean type, which can be used for the values true and false: `{ "x": true }`
+* `double`: 64-bit floating point numbers: `{ "x": 3.14 }`
+* `int`: 4-byte signed integers: `{ "x" : 3 }`
+* `long`: 8-byte signed integers: `{ "x" : 3 }`
+* `string`: Any string of UTF-8 characters: `{ "x": "foobar" }`
+* `date`: Milliseconds since the epoch. The time zone is not stored: `{ "x" : new Date() }`
+* `array`: Sets of lists of values: `{ "x": ["a", "b", "c"] }`
+* `embedding`: Embedding another schema.
+* `reference`: Object ID of other collection.
