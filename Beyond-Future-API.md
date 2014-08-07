@@ -3,7 +3,7 @@
 
 ### Example
 ```javascript
-val future = new Future(function() {
+var future = new Future(function() {
 /* ... */
 return something
 });
