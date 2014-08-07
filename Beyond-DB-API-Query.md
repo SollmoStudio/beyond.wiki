@@ -1,88 +1,104 @@
-# arguments
+# Using Query
+* Use `require('db').query` factory function
+
+# Factory Function
+
+### Arguments
 * None
 
-# result
+### Result
 * Query object
 
-# methods
+# Query Object Methods
+
 ## eq
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-### result
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+
+### Result
 * Query object
 
 ## neq
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-### result
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+
+### Result
 * Query object
 
 ## lt
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+
+### Result
+* Query object
 
 ## gt
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-### result
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+
+### Result
 * Query object
 
 ### lte
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
 
 ## gte
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| field | string | field name | required |
-| value | * | value | required |
-### result
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+
+### Result
 * Query object
 
 ## where
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| callback | function | [callback function for where clause](http://docs.mongodb.org/manual/reference/operator/query/where/) | required |
-| value | * | value | required |
-### result
+### Arguments
+| argument | type     | description | optional |
+|----------|----------|-------------|----------|
+| callback | Function | [callback function for where clause](http://docs.mongodb.org/manual/reference/operator/query/where/) | required |
+| value    | *        | value       | required |
+
+### Result
 * Query object
 
 ## or
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query1 | Query |  | required |
-| queryN | Query |  | variable arguments |
-### result
+### Arguments
+| argument | type  | description | optional           |
+|----------|-------|-------------|--------------------|
+| query1   | Query |             | required           |
+| queryN   | Query |             | variable arguments |
+
+### Result
 * Query object
 
 ## and
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query1 | Query |  | required |
-| queryN | Query |  | variable arguments |
-### result
+### Arguments
+| argument | type  | description | optional           |
+|----------|-------|-------------|--------------------|
+| query1   | Query |             | required           |
+| queryN   | Query |             | variable arguments |
+
+### Result
 * Query object
 
-# example
+# Example
 ```javascript
 var query = require('db').query;
 var q1 = query().eq('name', 'kseo').eq('password', request.password).lt('created', yesterday);
