@@ -1,32 +1,37 @@
-# arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| collection | string | name for mongodb collection | required |
-| schema | Schema | Schema to use this collection | required |
-| option | object | indexes and validation functions | optional |
+# Using Collection
+* Use `require('db').Collection` object
 
-# result
+# Constructor
+### Arguments
+| argument   | type   | description                      | optional |
+|------------|--------|----------------------------------|----------|
+| collection | String | name for mongodb collection      | required |
+| schema     | Schema | Schema to use this collection    | required |
+| option     | Object | indexes and validation functions | optional |
+
+### Result
 * Collection object
 
-# example
+### Example
 ```javascript
 var db = require('db');
 var userCollection = db.collection("db.user" /* collection name */,
     UserSchema /* schema */,
-    { indexes: [ {username: 1, password: -1 } ], validations: [ firstValidateFunction. secondValidateFunction, lastValidateFunction ] } /* options */);
+    { indexes: [ {username: 1, password: -1 } ],
+      validations: [ firstValidateFunction, secondValidateFunction, lastValidateFunction ] } /* options */);
 ```
 
-# methods
+# Methods
 ## insert
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| values | object | values for new document object | required |
+### Arguments
+| argument | type   | description                    | optional |
+|----------|--------|--------------------------------|----------|
+| values   | Object | values for new document object | required |
 
-### result
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
 userCollection.insert({ username: "kseo", password : "mypass" });
 ```
@@ -38,46 +43,46 @@ userCollection.insert(user1, user2);
 ```
 
 ## find
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query | Query| query | required |
-| option | object | sort and select option | optional |
+### Arguments
+| argument | type   | description            | optional |
+|----------|--------|------------------------|----------|
+| query    | Query  | query                  | required |
+| option   | Object | sort and select option | optional |
 
-### result
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
-userCollection.find(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... })
+userCollection.find(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... });
 ```
 
 ## findOne
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query | Query| query | required |
-| option | object | sort and select option | optional |
+### Arguments
+| argument | type   | description            | optional |
+|----------|--------|------------------------|----------|
+| query    | Query  | query                  | required |
+| option   | Object | sort and select option | optional |
 
-### result
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
-userCollection.findOne(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... })
+userCollection.findOne(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... });
 ```
 
 ## remove
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query | Query| query | required |
-| option | object | sort option | optional |
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| query    | Query  | query       | required |
+| option   | Object | sort option | optional |
 
-### result
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
 userCollection.remove(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
@@ -85,16 +90,16 @@ userCollection.remove(someQuery).onSuccess(function (user) { ... }).onFailure(fu
 `query.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query object as a parameter.
 
 ## removeOne
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
-| query | Query| query | required |
-| option | object | sort option | optional |
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| query    | Query  | query       | required |
+| option   | object | sort option | optional |
 
-### result
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
 userCollection.removeOne(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
 ```
@@ -102,14 +107,15 @@ userCollection.removeOne(someQuery).onSuccess(function (user) { ... }).onFailure
 `query.removeOne()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query object as a parameter.
 
 ## save
-### arguments
-| argument | type | description | optional |
-|----------|:----:|:------------|:--------:|
+### Arguments
+| argument | type     | description        | optional |
+|----------|----------|--------------------|----------|
 | document | Document | document to update | required |
-### result
+
+### Result
 * Future object
 
-### example
+### Example
 ```javascript
 userCollection.findOne(someQuery).onSuccess(function (user) { 
     user.password("yourpass");
@@ -117,8 +123,10 @@ userCollection.findOne(someQuery).onSuccess(function (user) {
 });
 ```
 
-Below feature is on discussion.
+# Etc
+Below feature is on discussion.  
 ~~You don't need to retrieve the document first if you want to update a property in the database directly:~~
+
 ```javascript
 userCollection.update({ username: "kseo" }, { $set: { password: 'yourpass' }}).onSuccess(function (user) { ... });
 ```
