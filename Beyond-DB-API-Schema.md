@@ -1,5 +1,5 @@
 # Using Schema
-* Use `require('db').schema` object
+* Use `require('db').Schema` object
 
 # Constructor
 
@@ -15,25 +15,25 @@
 ### Example
 ```javascript
 var db = require('db');
-var schema = db.schema;
+var Schema = db.Schema;
 
-var ItemSchema = new schema(1 /* version */, {
+var ItemSchema = new Schema(1 /* version */, {
     itemname: { type: "string" },
     type: { type: "string" }
 })
 
-var CharacterSchema = new schema(1 /* version */, {
+var CharacterSchema = new Schema(1 /* version */, {
     name: { type: "string" },
     level: { type: "int" },
     type: { type: "string" }
 })
 
-var ProfileSchema = new schema(1 /* version */, {
+var ProfileSchema = new Schema(1 /* version */, {
     realname: { type: "string" },
     email: { type: "string", format: "email", optional: true }
 })
 
-var UserSchema = new schema(1 /* version */, {
+var UserSchema = new Schema(1 /* version */, {
     username: { type: "string" },
     password: "string",
     chips: { type: "int", min: 0, max: 999999 },
