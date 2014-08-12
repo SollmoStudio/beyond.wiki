@@ -16,11 +16,14 @@
 ```javascript
 var db = require('db');
 var Schema = db.Schema;
+var Collection = db.Collection;
 
 var ItemSchema = new Schema(1 /* version */, {
     itemname: { type: "string" },
     type: { type: "string" }
 })
+
+var ItemCollection = new Collection("game.item", ItemSchema);
 
 var CharacterSchema = new Schema(1 /* version */, {
     name: { type: "string" },
@@ -38,7 +41,7 @@ var UserSchema = new Schema(1 /* version */, {
     password: "string",
     chips: { type: "int", min: 0, max: 999999 },
     profile: { type: "embedding", schema: ProfileSchema },
-    items: { type: "array", elementType: { "type": "reference", schema: ItemSchema } },
+    items: { type: "array", elementType: { "type": "reference", collection: ItemCollection } },
     characters: { type: "array", elementType: { "type": "embedding", schema: CharacterSchema } }
 });
 ```
