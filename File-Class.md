@@ -1,8 +1,12 @@
 # Properties
 
+## name: String
+
+* Name of the file
+
 ## path: String
 
-* Name or path of the file
+* Path of the file
 
 ## isFile: Boolean
 
