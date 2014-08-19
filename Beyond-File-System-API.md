@@ -1,3 +1,7 @@
+# Related Classes
+
+* [[File Class]]
+
 # Using File System Module
 
 * Use `require` to load the module
@@ -54,5 +58,27 @@ result.onSuccess(function () {
 var result = fs.readFile('message.txt', {encoding: 'UTF-8'});
 result.onSuccess(function (data) {
   console.log(data);
+});
+```
+
+## readdir
+
+### Arguments
+| argument  | type   | description            | optional |
+|-----------|--------|------------------------|----------|
+| path      | String | name or path of file   | required |
+
+### Result
+* Future object
+ * data `Array[File]`
+ * [[File Class]] reference
+
+### Example
+```javascript
+var result = fs.readdir('.');
+result.onSuccess(function (files) {
+  files.foreach(function (file) {
+    console.log(file.path);
+  });
 });
 ```
