@@ -29,4 +29,6 @@ Welcome to the Beyond Wiki! Beyond is The Scalable Game Server Framework.
 * Launch script
 * DB API
  * Support binary type
+* Support more languages for plugin
+* Supply more features as plugin
 * ... and fix some bugs
