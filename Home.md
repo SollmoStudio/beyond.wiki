@@ -28,6 +28,7 @@ Welcome to the Beyond Wiki! Beyond is The Scalable Game Server Framework.
  * Make MongoDB run clustered mode
 * Launch script
 * DB API
+ * Implement migration
  * Support binary type
 * Support more languages for plugin
 * Supply more features as plugin
