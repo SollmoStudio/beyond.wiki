@@ -53,9 +53,9 @@ var future = request.post('http://somenet.com/post')
 Set querystring and return a new HttpClient object.
 
 ### Arguments
-| argument  | type   | description    | optional |
-|-----------|--------|----------------|----------|
-| queries   | Object | Headers to set | required |
+| argument  | type   | description          | optional |
+|-----------|--------|----------------------|----------|
+| queries   | Object | Query strings to set | required |
 
 ### Result
 * HttpClient object
@@ -78,7 +78,7 @@ Set form body and return a new HttpClient object.
 ### Arguments
 | argument  | type   | description      | optional |
 |-----------|--------|------------------|----------|
-| form data | Object | Form datasto set | required |
+| form data | Object | Form data to set | required |
 
 ### Result
 * HttpClient object
