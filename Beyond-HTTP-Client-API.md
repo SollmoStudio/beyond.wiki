@@ -26,7 +26,7 @@ var request = require('http-client');
 var future = request.post('http://somenet.com/post').end();
 ```
 
-# Class Methods
+# Instant Methods
 
 ## set
 
