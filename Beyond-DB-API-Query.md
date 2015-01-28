@@ -6,6 +6,13 @@
 ### Arguments
 * None
 
+or
+
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| value    | *      | value       | required |
+```require('db').query('field', value)```'ll same as the ```require('db').query().eq('field', value)```
 ### Result
 * Query object
 
