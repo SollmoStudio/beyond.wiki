@@ -59,3 +59,20 @@ var UserSchema = new Schema(1 /* version */, {
 * `array`: Sets of lists of values: `{ "x": ["a", "b", "c"] }`
 * `embedding`: Embedding another schema.
 * `reference`: Object ID of other collection.
+
+# Options
+* `nullable`
+* `default`
+ * Set the default value.
+* `min`, `max`
+ * The minimum and maximum value for numerics
+ * For `double`, `int` and `long` types.
+* `collection`
+ * The collection name the this field is referencing.
+ * Only for `reference` type.
+* `embedding`
+ * The schema of the document.
+ * Only for `embedding` type.
+* `elementType`
+ * Type of the array element.
+ * Only for `array` type.
