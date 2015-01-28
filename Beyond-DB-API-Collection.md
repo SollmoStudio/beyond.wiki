@@ -78,7 +78,7 @@ userCollection
 
 ### Example
 ```javascript
-userCollection.findOne(someQuery).onSuccess(function (users) { ... });
+userCollection.findOne(someQuery).onSuccess(function (user) { ... });
 ```
 
 ## findOneAndRemove
