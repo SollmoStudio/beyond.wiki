@@ -114,14 +114,13 @@ userCollection.count(someQuery).onSuccess(function (userCount) { ... });
 | argument | type   | description | optional |
 |----------|--------|-------------|----------|
 | query    | Query  | query       | required |
-| option   | Object | sort option | optional |
 
 ### Result
 * Future object
 
 ### Example
 ```javascript
-userCollection.remove(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.remove(someQuery).onSuccess(function (lastError) { ... }).onFailure(function (err) { ... });
 ```
 
 `query.remove()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query object as a parameter.
@@ -131,14 +130,13 @@ userCollection.remove(someQuery).onSuccess(function (user) { ... }).onFailure(fu
 | argument | type   | description | optional |
 |----------|--------|-------------|----------|
 | query    | Query  | query       | required |
-| option   | object | sort option | optional |
 
 ### Result
 * Future object
 
 ### Example
 ```javascript
-userCollection.removeOne(someQuery).onSuccess(function (user) { ... }).onFailure(function (err) { ... });
+userCollection.removeOne(someQuery).onSuccess(function (lastError) { ... }).onFailure(function (err) { ... });
 ```
 
 `query.removeOne()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query object as a parameter.
