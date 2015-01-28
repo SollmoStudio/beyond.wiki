@@ -81,6 +81,20 @@ userCollection
 userCollection.findOne(someQuery).onSuccess(function (users) { ... });
 ```
 
+## count
+### Arguments
+| argument | type   | description            | optional |
+|----------|--------|------------------------|----------|
+| query    | Query  | query                  | required |
+
+### Result
+* Future object
+
+### Example
+```javascript
+userCollection.count(someQuery).onSuccess(function (userCount) { ... });
+```
+
 ## remove
 ### Arguments
 | argument | type   | description | optional |
