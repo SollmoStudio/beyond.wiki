@@ -131,12 +131,26 @@ userCollection.remove(someQuery).onSuccess(function (lastError) { ... }).onFailu
 |----------|--------|-------------|----------|
 | query    | Query  | query       | required |
 
+or
+
+| argument | type     | description            | optional |
+|----------|----------|------------------------|----------|
+| document | Document | the document to remove | required |
+
 ### Result
 * Future object
 
 ### Example
 ```javascript
 userCollection.removeOne(someQuery).onSuccess(function (lastError) { ... }).onFailure(function (err) { ... });
+
+userCollection.find(someQuery).onSuccess(function (users) {
+  users.map(function(user) {
+    if (checkSomethingWith(user)) {
+      userCollection.remove(user);
+    }
+  });
+}).onFailure(function (err) { ... });
 ```
 
 `query.removeOne()` is a no-op in Beyond in contrary to other DB drivers which delete the entire collection. You must pass a query object as a parameter.
