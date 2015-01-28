@@ -51,9 +51,9 @@ userCollection.insert(user1, user2);
 
 #### option
 * limit
-** The maximum number of documents
+ * The maximum number of documents
 * skip
-** The number of documents to skip
+ * The number of documents to skip
 * orderBy
 
 ### Result
