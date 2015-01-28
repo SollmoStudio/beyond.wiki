@@ -50,7 +50,6 @@ var UserSchema = new Schema(1 /* version */, {
 * None
 
 # Data Types
-* `null`: Can be used to represent both a null value and a nonexistent field: `{ "x" : null }`
 * `boolean`: A boolean type, which can be used for the values true and false: `{ "x": true }`
 * `double`: 64-bit floating point numbers: `{ "x": 3.14 }`
 * `int`: 4-byte signed integers: `{ "x" : 3 }`
