@@ -9,9 +9,11 @@
 
 ### Result
 * ObjectId object.
+
 ### Exception
 * IllegalArgumentException
 ** If the length of object id length is not 24.
+
 ### Example
 ```javascript
 var db = require('db');
