@@ -85,6 +85,21 @@ or
 ### Result
 * Query object
 
+## in
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| values   | array  | values      | required |
+
+## nin
+### Arguments
+| argument | type   | description | optional |
+|----------|--------|-------------|----------|
+| field    | String | field name  | required |
+| values   | array  | values      | required |
+
+
 ## or
 ### Arguments
 | argument | type  | description | optional           |
