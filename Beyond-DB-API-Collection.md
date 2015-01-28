@@ -72,14 +72,13 @@ userCollection
 | argument | type   | description            | optional |
 |----------|--------|------------------------|----------|
 | query    | Query  | query                  | required |
-| option   | Object | sort and select option | optional |
 
 ### Result
 * Future object
 
 ### Example
 ```javascript
-userCollection.findOne(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... });
+userCollection.findOne(someQuery).onSuccess(function (users) { ... });
 ```
 
 ## remove
