@@ -49,12 +49,22 @@ userCollection.insert(user1, user2);
 | query    | Query  | query                  | required |
 | option   | Object | sort and select option | optional |
 
+#### option
+* limit
+** The maximum number of documents
+* skip
+** The number of documents to skip
+* orderBy
+
 ### Result
 * Future object
 
 ### Example
 ```javascript
-userCollection.find(someQuery, {sort: 'name', select: ['name', 'password']}).onSuccess(function (users) { ... });
+var db = require('db');
+userCollection
+  .find(someQuery, {orderBy: { 'name': db.ASC, 'anotherName': db.DESC }, limit: 3})
+  .onSuccess(function (users) { ... });
 ```
 
 ## findOne
