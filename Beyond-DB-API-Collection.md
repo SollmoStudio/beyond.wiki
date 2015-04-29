@@ -172,6 +172,22 @@ userCollection.findOne(someQuery).onSuccess(function (user) {
 });
 ```
 
+## drop
+### Arguments
+| argument | type     | description | optional |
+|----------|----------|-------------|----------|
+|          |          |             |          |
+
+### Result
+* Future object
+
+### Example
+```javascript
+userCollection.insert(document).onSuccess(function (document) { 
+    userCollection.drop();
+});
+```
+
 # Etc
 Below feature is on discussion.  
 ~~You don't need to retrieve the document first if you want to update a property in the database directly:~~
