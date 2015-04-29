@@ -179,7 +179,7 @@ userCollection.findOne(someQuery).onSuccess(function (user) {
 |          |          |             |          |
 
 ### Result
-* Future object
+* Future boolean
 
 ### Example
 ```javascript
